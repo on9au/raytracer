@@ -1,9 +1,9 @@
 use std::io::stdout;
 
 use raytracer::{
-    color::Color,
     image::Image,
     output::{Output, plain_ppm::PlainPpm},
+    vec3::Color,
 };
 
 fn main() {
@@ -19,7 +19,7 @@ fn main() {
             let g = j as f64 / (image_height - 1) as f64;
             let b = 0.0;
 
-            pixels.push(Color::new((r, g, b)));
+            pixels.push(Color::new(r, g, b));
         }
     }
 

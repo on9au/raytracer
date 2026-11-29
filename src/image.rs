@@ -1,6 +1,6 @@
 //! Image
 
-use crate::color::Color;
+use crate::vec3::Color;
 
 pub struct Image {
     pub height: usize,

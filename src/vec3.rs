@@ -2,7 +2,10 @@
 
 use std::ops::{Add, Div, Mul, Neg};
 
-#[derive(Debug, Default)]
+pub type Color = Vec3;
+pub type Point3 = Vec3;
+
+#[derive(Debug, Clone, Copy, Default)]
 pub struct Vec3 {
     pub x: f64,
     pub y: f64,
@@ -67,6 +70,18 @@ impl Mul<f64> for Vec3 {
         let y = self.y * t;
         let z = self.z * t;
         Self { x, y, z }
+    }
+}
+
+impl Mul<Vec3> for f64 {
+    type Output = Vec3;
+
+    #[inline(always)]
+    fn mul(self, vector: Vec3) -> Self::Output {
+        let x = vector.x * self;
+        let y = vector.y * self;
+        let z = vector.z * self;
+        Vec3 { x, y, z }
     }
 }
 
